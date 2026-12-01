@@ -1,0 +1,60 @@
+name: Релиз
+
+# При push в main: если версия APP_VERSION в index.html новая (тега vX.Y.Z ещё нет),
+# создаёт тег и релиз GitHub с текстом раздела этой версии из CHANGELOG.md.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Проверить базу вопросов и версию
+        run: node scripts/validate.mjs
+
+      - name: Определить версию
+        id: version
+        run: |
+          version=$(sed -nE 's/^const APP_VERSION="([^"]+)";.*/\1/p' index.html)
+          if [ -z "$version" ]; then echo "::error::Не найдена константа APP_VERSION в index.html"; exit 1; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "Тег v$version уже есть — релиз не нужен."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Собрать заметки к релизу
+        if: steps.version.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on && /^\[[^]]+\]: / { next }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then echo "::error::В CHANGELOG.md нет раздела ## [$VERSION]"; exit 1; fi
+          printf '\n**Все изменения:** https://github.com/%s/blob/v%s/CHANGELOG.md\n' "$GITHUB_REPOSITORY" "$VERSION" >> notes.md
+
+      - name: Создать релиз
+        if: steps.version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md
