@@ -608,7 +608,7 @@ function renderHome(){
   const saved=LS.get("test",null), stats=LS.get("stats",{});
   const validSaved=saved&&saved.ids.every(id=>QBY[id]);
   const card=(k)=>{const st=stats[k];const total=k==="mix"?ORDER.reduce((a,s)=>a+POOL[s].length,0):POOL[k].length;const n=k==="mix"?MIX_N*ORDER.length:TEST_N;
-    const meta=`<div class="meta"><span><b>${n}</b> вопросов в тесте</span><span><b>${total}</b> в базе</span>${st?`<span>последний <b>${st.last}%</b></span><span>лучший <b>${st.best}%</b></span>`:""}</div>`;
+    const meta=`<div class="meta"><span><b>${n}</b> вопросов в тесте</span><span><b>${total}</b> в базе</span>${st?`<span>последний <b>${Number(st.last)||0}%</b></span><span>лучший <b>${Number(st.best)||0}%</b></span>`:""}</div>`;
     if(k==="mix")return `<div class="sheet subj mix"><div class="top"><h2>Смешанный тест</h2><p class="muted small">По ${MIX_N} вопросов из каждого предмета, итог и разбивка по предметам.</p>${meta}</div><button class="btn" data-start="mix">Начать</button></div>`;
     return `<div class="sheet subj"><div class="top"><h2>${SUBJECTS[k].name}</h2><p class="muted small">${SUBJECTS[k].about}</p>${meta}</div><button class="btn primary" data-start="${k}">Начать тест</button></div>`};
   app.innerHTML=`<section class="view">
