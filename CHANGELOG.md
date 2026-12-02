@@ -2,7 +2,7 @@
 
 Все заметные изменения Квалиметра. Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — по [Semantic Versioning](https://semver.org/lang/ru/). Правила выпуска версий — в [README](README.md#версии-и-релизы).
 
-## [1.1.0] — 2026-12-01
+## [1.1.0] — 2026-12-02
 
 ### Added
 
