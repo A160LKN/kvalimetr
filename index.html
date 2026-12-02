@@ -62,6 +62,8 @@ button{font:inherit;cursor:pointer}
 .band .ctx{margin-left:auto;font-size:.86rem;opacity:.75;text-align:right}
 
 main{padding-block:28px 64px}
+.foot{padding-bottom:max(24px,env(safe-area-inset-bottom,0px));font-size:.8rem}
+.foot a{color:var(--muted);font-family:var(--f-mono)}
 .view{display:grid;gap:22px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:500}
@@ -173,6 +175,7 @@ details .passage{margin-top:8px;max-height:none}
   <span class="ctx" id="ctx"></span>
 </div></header>
 <main class="wrap" id="app"></main>
+<footer class="wrap foot"><a id="ver" target="_blank" rel="noopener"></a></footer>
 <div id="modal-root"></div>
 
 <script>
@@ -581,6 +584,9 @@ for(const s of ORDER){
    ИНТЕРФЕЙС
    ===================================================================== */
 const $=s=>document.querySelector(s);
+/* Версия приложения — единственный источник; release.yml создаёт по ней релиз GitHub */
+const APP_VERSION="1.1.0";
+{const v=$("#ver");v.textContent="v"+APP_VERSION;v.href="https://github.com/A160LKN/kvalimetr/releases/tag/v"+APP_VERSION;v.title="Что нового в версии "+APP_VERSION}
 const app=$("#app");
 const LS={get(k,d){try{const v=localStorage.getItem("kvalimetr:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("kvalimetr:"+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem("kvalimetr:"+k)}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

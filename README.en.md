@@ -64,7 +64,8 @@ There is also a **mixed test**: 10 questions from each subject with a score per 
 - there are no duplicate questions or ids, and reading-text references exist;
 - the text contains no `undefined`/`NaN` — a sign of a broken generator;
 - every subject has at least 100 questions and enough distinct tasks for a 15 + 5 test;
-- two builds in a row produce the same bank — otherwise a retake would get different questions.
+- two builds in a row produce the same bank — otherwise a retake would get different questions;
+- `APP_VERSION` is valid SemVer and has a section in `CHANGELOG.md`.
 
 ```bash
 node scripts/validate.mjs
@@ -81,6 +82,24 @@ python3 -m http.server 8000
 ```
 
 and go to http://localhost:8000.
+
+## Versions and releases
+
+Versions follow [Semantic Versioning](https://semver.org/) — `MAJOR.MINOR.PATCH`:
+
+- **PATCH** (1.0.0 → 1.0.1) — bug fixes and question fixes without new features;
+- **MINOR** (1.0.0 → 1.1.0) — new features, subjects or a notable extension of the question bank, backwards compatible;
+- **MAJOR** (1.0.0 → 2.0.0) — incompatible changes, for example progress saved in the browser can no longer be read.
+
+The version lives in one place — the `APP_VERSION` constant in `index.html`; the release link at the bottom of the page is built from it. All changes are listed in [CHANGELOG.md](CHANGELOG.md) (in Russian), newest first.
+
+To release a version:
+
+1. On a branch, bump `APP_VERSION` and add a `## [X.Y.Z] — YYYY-MM-DD` section at the top of `CHANGELOG.md` with the non-empty categories out of Added, Changed, Improved, Fixed, Removed, Security, Performance; technical details go into `<details>`.
+2. Open a pull request: the check rejects a version without a `CHANGELOG.md` section.
+3. Once merged into `main`, the site updates and `.github/workflows/release.yml` creates the `vX.Y.Z` tag and a [GitHub release](https://github.com/A160LKN/kvalimetr/releases) with the text from `CHANGELOG.md`. If the tag already exists, no release is created.
+
+Changes without a new version (such as README edits) accumulate in `main` and ship with the next release.
 
 ## Authorship and license
 

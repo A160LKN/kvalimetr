@@ -91,6 +91,22 @@ console.log("Предмет   Всего  Сложных  Средних");
 for (const r of rows) console.log(`${r.s.padEnd(8)} ${String(r.total).padStart(6)} ${String(r.hard).padStart(8)} ${String(r.med).padStart(8)}`);
 console.log(`Итого: ${rows.reduce((t, r) => t + r.total, 0)} вопросов\n`);
 
+// Версия: единственный источник — APP_VERSION в index.html; release.yml берёт текст релиза из CHANGELOG.md.
+const version = html.match(/^const APP_VERSION="([^"]+)";/m)?.[1];
+if (!version) err("Не найдена константа APP_VERSION в index.html");
+else if (!/^\d+\.\d+\.\d+$/.test(version)) err(`APP_VERSION "${version}" не соответствует SemVer (X.Y.Z)`);
+else {
+  let changelog = "";
+  try {
+    changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
+  } catch {
+    err("Не найден CHANGELOG.md");
+  }
+  if (changelog && !changelog.split("\n").some((l) => l.startsWith(`## [${version}]`)))
+    err(`В CHANGELOG.md нет раздела ## [${version}] для APP_VERSION`);
+  else console.log(`Версия: ${version}`);
+}
+
 for (const w of warnings) console.log(`⚠ ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`✗ ${e}`);
