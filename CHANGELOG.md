@@ -2,6 +2,20 @@
 
 Все заметные изменения Квалиметра. Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — по [Semantic Versioning](https://semver.org/lang/ru/). Правила выпуска версий — в [README](README.md#версии-и-релизы).
 
+## [1.1.1] — 2026-12-28
+
+### Changed
+
+- Шрифты загружаются с самого сайта, а не из Google Fonts: приложение больше не обращается к сторонним сервисам. Внешний вид прежний.
+
+<details>
+<summary>Технические подробности</summary>
+
+- Unbounded, IBM Plex Sans и IBM Plex Mono лежат в `fonts/` вместе с текстами лицензии SIL OFL 1.1; только латиница и кириллица.
+- Версии GitHub Actions обновлены.
+
+</details>
+
 ## [1.1.0] — 2026-12-02
 
 ### Added
@@ -53,5 +67,6 @@
 
 </details>
 
+[1.1.1]: https://github.com/A160LKN/kvalimetr/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/A160LKN/kvalimetr/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/A160LKN/kvalimetr/releases/tag/v1.0.0

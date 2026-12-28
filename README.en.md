@@ -10,7 +10,7 @@ An exam trainer. Tests are drawn at random from large banks of hard questions; a
 
 ![Kvalimetr home screen: subjects and starting a test](docs/screenshot.png)
 
-The app is a single `index.html` file. It needs no server, build, sign-up or external dependencies other than Google Fonts. The interface is in Russian.
+The whole app is the `index.html` file and the `fonts` folder. It needs no server, build, sign-up or third-party services. Without the `fonts` folder it still works, with a system font. The interface is in Russian.
 
 ## About
 
