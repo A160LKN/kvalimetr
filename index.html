@@ -20,8 +20,7 @@
     <meta name="twitter:description" content="Случайные тесты из больших баз сложных вопросов, разбор ошибок и повторное прохождение." />
     <meta name="twitter:image" content="https://a160lkn.github.io/kvalimetr/og.png" />
 <title>Квалиметр</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: экзаменационный бланк — лента сверху, лист с заданием, сетка номеров как в бланке ответов */
 :root{
@@ -585,7 +584,7 @@ for(const s of ORDER){
    ===================================================================== */
 const $=s=>document.querySelector(s);
 /* Версия приложения — единственный источник; release.yml создаёт по ней релиз GitHub */
-const APP_VERSION="1.1.0";
+const APP_VERSION="1.1.1";
 {const v=$("#ver");v.textContent="v"+APP_VERSION;v.href="https://github.com/A160LKN/kvalimetr/releases/tag/v"+APP_VERSION;v.title="Что нового в версии "+APP_VERSION}
 const app=$("#app");
 const LS={get(k,d){try{const v=localStorage.getItem("kvalimetr:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("kvalimetr:"+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem("kvalimetr:"+k)}catch(e){}}};
