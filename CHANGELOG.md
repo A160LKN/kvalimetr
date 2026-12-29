@@ -2,6 +2,16 @@
 
 Все заметные изменения Квалиметра. Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — по [Semantic Versioning](https://semver.org/lang/ru/). Правила выпуска версий — в [README](README.md#версии-и-релизы).
 
+## [2.0.0] — 2026-12-29
+
+### Changed
+
+- Тренажёр переехал в [kanExam](https://kan-self.vercel.app/exam): те же 702 вопроса, выбор темы, таймер и работа над ошибками. Старый адрес открывает новый раздел.
+
+### Removed
+
+- Самостоятельное приложение. Лучшие результаты и незавершённый тест из него в kanExam не переносятся: они хранились в браузере только для старого адреса.
+
 ## [1.1.1] — 2026-12-28
 
 ### Changed
@@ -67,6 +77,7 @@
 
 </details>
 
+[2.0.0]: https://github.com/A160LKN/kvalimetr/compare/v1.1.1...v2.0.0
 [1.1.1]: https://github.com/A160LKN/kvalimetr/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/A160LKN/kvalimetr/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/A160LKN/kvalimetr/releases/tag/v1.0.0
